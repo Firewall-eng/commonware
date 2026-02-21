@@ -5,15 +5,17 @@ use crate::{
     mmr::Location,
     qmdb::{
         any::{
-            db::{AuthenticatedLog, Db},
+            db::Db,
             ValueEncoding,
         },
-        build_snapshot_from_log, create_key, delete_key, delete_known_loc,
+        create_key, delete_key, delete_known_loc,
         operation::{Committable, Operation as OperationTrait},
         update_key, update_known_loc, DurabilityState, Durable, Error, MerkleizationState,
         Merkleized, NonDurable, Unmerkleized,
     },
 };
+#[cfg(not(target_os = "zkvm"))]
+use crate::qmdb::{any::db::AuthenticatedLog, build_snapshot_from_log};
 #[cfg(any(test, feature = "test-traits"))]
 use crate::{
     qmdb::any::states::{CleanAny, MerkleizedNonDurableAny, MutableAny, UnmerkleizedDurableAny},
@@ -27,6 +29,7 @@ use futures::future::try_join_all;
 use std::collections::BTreeMap;
 
 pub mod fixed;
+#[cfg(not(target_os = "zkvm"))]
 pub mod variable;
 
 pub use crate::qmdb::any::operation::{update::Unordered as Update, Unordered as Operation};
@@ -244,6 +247,7 @@ impl<
     /// Returns an [Db] initialized directly from the given components. The log is
     /// replayed from `inactivity_floor_loc` to build the snapshot, and that value is used as the
     /// inactivity floor. The last operation is assumed to be a commit.
+    #[cfg(not(target_os = "zkvm"))]
     pub(crate) async fn from_components(
         inactivity_floor_loc: Location,
         log: AuthenticatedLog<E, C, H>,

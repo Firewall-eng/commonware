@@ -66,10 +66,13 @@ use thiserror::Error;
 
 pub mod any;
 pub mod current;
+#[cfg(not(target_os = "zkvm"))]
 pub mod immutable;
+#[cfg(not(target_os = "zkvm"))]
 pub mod keyless;
 pub mod operation;
 pub mod store;
+#[cfg(not(target_os = "zkvm"))]
 pub mod sync;
 pub mod verify;
 pub use verify::{

@@ -34,13 +34,13 @@ stability_scope!(ALPHA {
     pub mod deterministic;
     pub mod mocks;
 });
-stability_scope!(ALPHA, cfg(not(target_arch = "wasm32")) {
+stability_scope!(ALPHA, cfg(all(not(target_arch = "wasm32"), not(target_os = "zkvm"))) {
     pub mod benchmarks;
 });
 stability_scope!(ALPHA, cfg(any(feature = "iouring-storage", feature = "iouring-network")) {
     mod iouring;
 });
-stability_scope!(BETA, cfg(not(target_arch = "wasm32")) {
+stability_scope!(BETA, cfg(all(not(target_arch = "wasm32"), not(target_os = "zkvm"))) {
     pub mod tokio;
 });
 stability_scope!(BETA {

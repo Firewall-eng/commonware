@@ -16,6 +16,7 @@ use core::future::Future;
 use std::num::NonZeroU64;
 
 mod batch;
+#[cfg(not(target_os = "zkvm"))]
 pub mod db;
 #[cfg(test)]
 pub use batch::tests as batch_tests;

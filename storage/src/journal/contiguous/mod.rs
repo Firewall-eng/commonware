@@ -10,6 +10,7 @@ use std::{future::Future, num::NonZeroUsize, ops::Range};
 use tracing::warn;
 
 pub mod fixed;
+#[cfg(not(target_os = "zkvm"))]
 pub mod variable;
 
 #[cfg(test)]

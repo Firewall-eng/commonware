@@ -7,7 +7,7 @@ stability_scope!(ALPHA {
 stability_scope!(BETA {
     pub(crate) mod metered;
 });
-stability_scope!(BETA, cfg(all(not(target_arch = "wasm32"), not(feature = "iouring-network"))) {
+stability_scope!(BETA, cfg(all(not(target_arch = "wasm32"), not(target_os = "zkvm"), not(feature = "iouring-network"))) {
     pub(crate) mod tokio;
 });
 stability_scope!(ALPHA, cfg(all(not(target_arch = "wasm32"), feature = "iouring-network")) {

@@ -37,6 +37,7 @@ use std::{
 };
 
 pub mod fixed;
+#[cfg(not(target_os = "zkvm"))]
 pub mod variable;
 
 pub use crate::qmdb::any::operation::{update::Ordered as Update, Ordered as Operation};

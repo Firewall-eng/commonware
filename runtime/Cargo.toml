@@ -26,9 +26,8 @@ commonware-parallel = { workspace = true, features = ["std"] }
 commonware-utils = { workspace = true, features = ["std"] }
 crossbeam-queue.workspace = true
 futures.workspace = true
-governor.workspace = true
+governor = { version = "0.10.2", default-features = false, features = ["std"] }
 io-uring = { workspace = true, optional = true }
-libc.workspace = true
 opentelemetry.workspace = true
 pin-project = { workspace = true, optional = true }
 prometheus-client.workspace = true
@@ -36,7 +35,6 @@ rand.workspace = true
 rand_core.workspace = true
 rayon.workspace = true
 sha2.workspace = true
-sysinfo.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
 tracing-opentelemetry.workspace = true
@@ -47,13 +45,15 @@ tracing-subscriber = { workspace = true, features = ["fmt", "json", "env-filter"
 version = "0.2.15"
 features = ["js"]
 
-[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+[target.'cfg(all(not(target_arch = "wasm32"), not(target_os = "zkvm")))'.dependencies]
 axum.workspace = true
 console-subscriber = { workspace = true, features = ["parking_lot"], optional = true }
 criterion = { workspace = true, features = ["async"] }
 opentelemetry-otlp = { workspace = true, features = ["http-proto"] }
 opentelemetry_sdk = { workspace = true, features = ["rt-tokio"] }
 tokio = { workspace = true, features = ["full"] }
+libc.workspace = true
+sysinfo.workspace = true
 
 [features]
 default = []

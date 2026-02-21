@@ -21,6 +21,7 @@ extern crate alloc;
     commonware_stability_EPSILON,
     commonware_stability_RESERVED
 )))] // BETA
+#[cfg(not(target_os = "zkvm"))]
 pub mod bls12381;
 #[cfg(not(any(
     commonware_stability_GAMMA,

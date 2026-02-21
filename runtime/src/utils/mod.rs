@@ -19,7 +19,9 @@ pub use handle::Handle;
 pub(crate) use handle::Panicked;
 pub(crate) use handle::{Aborter, MetricHandle, Panicker};
 
+#[cfg(not(target_os = "zkvm"))]
 mod cell;
+#[cfg(not(target_os = "zkvm"))]
 pub use cell::Cell as ContextCell;
 
 pub(crate) mod supervision;

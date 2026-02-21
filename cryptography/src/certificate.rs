@@ -59,9 +59,10 @@
 
 #[commonware_macros::stability(ALPHA)]
 pub use crate::secp256r1::certificate as secp256r1;
-pub use crate::{
-    bls12381::certificate::{multisig as bls12381_multisig, threshold as bls12381_threshold},
-    ed25519::certificate as ed25519,
+pub use crate::ed25519::certificate as ed25519;
+#[cfg(not(target_os = "zkvm"))]
+pub use crate::bls12381::certificate::{
+    multisig as bls12381_multisig, threshold as bls12381_threshold,
 };
 use crate::{Digest, PublicKey};
 #[cfg(not(feature = "std"))]

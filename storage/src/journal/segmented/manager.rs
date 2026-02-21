@@ -3,6 +3,8 @@
 //! This module provides `Manager`, a reusable component that handles
 //! section-based blob storage, pruning, syncing, and metrics.
 
+#![cfg_attr(target_os = "zkvm", allow(dead_code))]
+
 use crate::journal::Error;
 use commonware_runtime::{
     buffer::{

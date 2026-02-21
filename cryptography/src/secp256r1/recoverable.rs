@@ -109,7 +109,7 @@ impl Signature {
     fn new(signature: p256::ecdsa::Signature, recovery_id: RecoveryId) -> Self {
         let mut raw = [0u8; SIGNATURE_LENGTH];
         raw[0] = recovery_id.to_byte();
-        raw[1..].copy_from_slice(signature.to_bytes().as_slice());
+        raw[1..].copy_from_slice(signature.to_bytes().as_ref());
 
         Self {
             raw,

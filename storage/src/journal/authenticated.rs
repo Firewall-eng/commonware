@@ -7,7 +7,7 @@
 
 use crate::{
     journal::{
-        contiguous::{fixed, variable, Contiguous, MutableContiguous},
+        contiguous::{fixed, Contiguous, MutableContiguous},
         Error as JournalError,
     },
     mmr::{
@@ -17,7 +17,11 @@ use crate::{
     },
     Persistable,
 };
-use commonware_codec::{CodecFixedShared, CodecShared, Encode, EncodeShared};
+#[cfg(not(target_os = "zkvm"))]
+use crate::journal::contiguous::variable;
+use commonware_codec::{CodecFixedShared, Encode, EncodeShared};
+#[cfg(not(target_os = "zkvm"))]
+use commonware_codec::CodecShared;
 use commonware_cryptography::{DigestOf, Hasher};
 use commonware_runtime::{Clock, Metrics, Storage};
 use core::num::{NonZeroU64, NonZeroUsize};
@@ -415,6 +419,7 @@ where
     }
 }
 
+#[cfg(not(target_os = "zkvm"))]
 impl<E, O, H> Journal<E, variable::Journal<E, O>, H, Clean<H::Digest>>
 where
     E: Storage + Clock + Metrics,

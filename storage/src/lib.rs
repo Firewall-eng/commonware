@@ -20,11 +20,14 @@ commonware_macros::stability_scope!(ALPHA, cfg(feature = "std") {
     pub mod qmdb;
     pub use crate::bitmap::{BitMap as AuthenticatedBitMap, MerkleizedBitMap, UnmerkleizedBitMap};
     pub mod bmt;
+    #[cfg(not(target_os = "zkvm"))]
     pub mod cache;
 });
-commonware_macros::stability_scope!(BETA, cfg(feature = "std") {
+commonware_macros::stability_scope!(BETA, cfg(all(feature = "std", not(target_os = "zkvm"))) {
     pub mod archive;
     pub mod freezer;
+});
+commonware_macros::stability_scope!(BETA, cfg(feature = "std") {
     pub mod index;
     pub mod journal;
     pub mod kv;

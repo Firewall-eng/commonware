@@ -31,6 +31,7 @@ pub mod states;
 pub(crate) mod value;
 pub(crate) use value::{FixedValue, ValueEncoding, VariableValue};
 pub mod ordered;
+#[cfg(not(target_os = "zkvm"))]
 pub(crate) mod sync;
 pub mod unordered;
 

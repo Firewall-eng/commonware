@@ -19,6 +19,7 @@ pub mod db;
 pub mod fixed;
 #[cfg(any(test, feature = "test-traits"))]
 mod test_trait_impls;
+#[cfg(not(target_os = "zkvm"))]
 pub mod variable;
 
 #[cfg(test)]
